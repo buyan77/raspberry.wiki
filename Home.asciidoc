@@ -1,0 +1,16 @@
+Welcome to the raspberry wiki!
+require 'wiringpi'
+
+io = WiringPi::GPIO.new
+pin = 7
+io.pin_mode(pin, WiringPi::OUTPUT)
+
+2.times do
+	puts "pin:#{pin} set high"
+	io.digital_write(pin, WiringPi::HIGH)
+	sleep 1
+	puts "pin:#{pin} set low"
+	io.digital_write(pin, WiringPi::LOW)
+	sleep 1
+end
+io.digital_read(pin)
